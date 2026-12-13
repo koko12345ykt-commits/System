@@ -7,19 +7,17 @@ jobs:
     runs-on: ubuntu-22.04
     container:
       image: kivy/buildozer:latest
+      options: --user root
 
     steps:
     - uses: actions/checkout@v4
     
-    - name: Setup permissions
-      run: chmod +x /home/user/.local/bin/buildozer || true
-
     - name: Build APK with Buildozer
       run: |
-        export PATH=$PATH:/home/user/.local/bin
-        yes | buildozer -v android debug
+        export PATH=$PATH:/usr/local/bin
+        buildozer -v android debug
         
-    - name: Upload APK Artifact
+    - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: Android_RAT_APK
