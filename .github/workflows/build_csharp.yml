@@ -1,0 +1,29 @@
+name: Build C# RAT
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Create project
+      run: |
+        dotnet new console -n WinRat -o . --force
+        dotnet add package Telegram.Bot
+
+    - name: Build
+      run: dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: WinRat_EXE
+        path: dist/*.exe
